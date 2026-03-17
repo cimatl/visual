@@ -1,0 +1,271 @@
+import { useState } from "react";
+
+const workflows = [
+  {
+    id: 1,
+    time: "00:01:27",
+    name: "Grill Me",
+    tagline: "Exhaustive Dependency Resolution",
+    description:
+      "A Socratic interviewing loop where Claude asks targeted questions to surface every hidden dependency, edge case, and ambiguity before a single line of code is written.",
+    icon: "🔥",
+    color: "#FF6B35",
+    glyph: "①",
+    steps: ["Claude interrogates assumptions", "Dependencies surface", "Edge cases named", "Full context locked"],
+  },
+  {
+    id: 2,
+    time: "00:04:16",
+    name: "PRD",
+    tagline: "Precise User Story Generation",
+    description:
+      "Transforms vague intent into a structured Product Requirements Document — defining exact user stories, acceptance criteria, and scope boundaries.",
+    icon: "📋",
+    color: "#4ECDC4",
+    glyph: "②",
+    steps: ["Intent clarified", "User stories formed", "Acceptance criteria set", "Scope locked"],
+  },
+  {
+    id: 3,
+    time: "00:06:38",
+    name: "PRD → Issues",
+    tagline: "Vertical-Slice Kanban Translation",
+    description:
+      "Decomposes the PRD into isolated, independently deployable vertical-slice tasks — each a complete thread from UI to data layer — ready for a Kanban board.",
+    icon: "🗂️",
+    color: "#A8E6CF",
+    glyph: "③",
+    steps: ["PRD ingested", "Slices identified", "Tasks isolated", "Board populated"],
+  },
+  {
+    id: 4,
+    time: "00:09:45",
+    name: "TDD",
+    tagline: "Red → Green → Refactor Loop",
+    description:
+      "Enforces strict Test-Driven Development at module boundaries. Claude writes failing tests first, then minimal passing code, then refactors — never inverting the order.",
+    icon: "🔴",
+    color: "#FF8B94",
+    glyph: "④",
+    steps: ["Write failing test (Red)", "Minimal passing code (Green)", "Refactor cleanly", "Module boundary held"],
+  },
+  {
+    id: 5,
+    time: "00:12:54",
+    name: "Architecture",
+    tagline: "Autonomous Coupling Diagnosis",
+    description:
+      "Multi-agent parallel analysis identifies tight coupling, god objects, and brittle interfaces — then redesigns the architecture with clean boundaries and proposed refactors.",
+    icon: "🏗️",
+    color: "#C9B1FF",
+    glyph: "⑤",
+    steps: ["Agents scan codebase", "Coupling identified", "Interfaces redesigned", "Refactor plan generated"],
+  },
+];
+
+export default function App() {
+  const [active, setActive] = useState(null);
+
+  return (
+    <div style={{
+      minHeight: "100vh",
+      background: "#0A0A0F",
+      fontFamily: "'Georgia', serif",
+      padding: "48px 24px",
+      color: "#E8E4D8",
+    }}>
+      {/* Header */}
+      <div style={{ textAlign: "center", marginBottom: "56px" }}>
+        <div style={{
+          display: "inline-block",
+          fontSize: "10px",
+          letterSpacing: "0.3em",
+          textTransform: "uppercase",
+          color: "#666",
+          marginBottom: "12px",
+          fontFamily: "monospace",
+        }}>
+          5 Systemic Claude Workflows
+        </div>
+        <h1 style={{
+          fontSize: "clamp(28px, 5vw, 52px)",
+          fontWeight: "400",
+          margin: "0 0 8px 0",
+          letterSpacing: "-0.02em",
+          lineHeight: 1.1,
+          color: "#F0EBD8",
+        }}>
+          Combating LLM Memory Constraints
+        </h1>
+        <p style={{ color: "#555", fontSize: "14px", fontFamily: "monospace", margin: 0 }}>
+          Click any workflow to expand
+        </p>
+      </div>
+
+      {/* Pipeline connector line */}
+      <div style={{
+        maxWidth: "900px",
+        margin: "0 auto",
+        position: "relative",
+      }}>
+        {/* Vertical spine */}
+        <div style={{
+          position: "absolute",
+          left: "28px",
+          top: "40px",
+          bottom: "40px",
+          width: "2px",
+          background: "linear-gradient(to bottom, #FF6B35, #4ECDC4, #A8E6CF, #FF8B94, #C9B1FF)",
+          opacity: 0.3,
+        }} />
+
+        {workflows.map((w, i) => {
+          const isActive = active === w.id;
+          return (
+            <div
+              key={w.id}
+              onClick={() => setActive(isActive ? null : w.id)}
+              style={{
+                display: "flex",
+                gap: "24px",
+                alignItems: "flex-start",
+                marginBottom: "16px",
+                cursor: "pointer",
+                transition: "all 0.25s ease",
+              }}
+            >
+              {/* Node */}
+              <div style={{
+                flexShrink: 0,
+                width: "56px",
+                height: "56px",
+                borderRadius: "50%",
+                background: isActive ? w.color : "#111118",
+                border: `2px solid ${w.color}`,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontSize: "22px",
+                transition: "all 0.25s ease",
+                boxShadow: isActive ? `0 0 24px ${w.color}55` : "none",
+                position: "relative",
+                zIndex: 1,
+              }}>
+                {w.icon}
+              </div>
+
+              {/* Card */}
+              <div style={{
+                flex: 1,
+                background: isActive ? "#13131C" : "#0E0E16",
+                border: `1px solid ${isActive ? w.color + "55" : "#1E1E2A"}`,
+                borderRadius: "12px",
+                padding: "20px 24px",
+                transition: "all 0.25s ease",
+                boxShadow: isActive ? `0 4px 32px ${w.color}18` : "none",
+              }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "8px" }}>
+                  <div>
+                    <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "4px" }}>
+                      <span style={{
+                        fontSize: "18px",
+                        fontWeight: "600",
+                        color: w.color,
+                        letterSpacing: "-0.01em",
+                      }}>{w.name}</span>
+                      <span style={{
+                        fontSize: "11px",
+                        color: "#444",
+                        fontFamily: "monospace",
+                        background: "#1A1A24",
+                        padding: "2px 8px",
+                        borderRadius: "4px",
+                      }}>{w.time}</span>
+                    </div>
+                    <div style={{ fontSize: "12px", color: "#888", letterSpacing: "0.05em", textTransform: "uppercase", fontFamily: "monospace" }}>
+                      {w.tagline}
+                    </div>
+                  </div>
+                  <div style={{
+                    fontSize: "24px",
+                    color: isActive ? w.color : "#333",
+                    fontWeight: "300",
+                    transition: "all 0.25s",
+                    transform: isActive ? "rotate(90deg)" : "none",
+                  }}>›</div>
+                </div>
+
+                {/* Expanded content */}
+                {isActive && (
+                  <div style={{ marginTop: "16px", borderTop: `1px solid ${w.color}22`, paddingTop: "16px" }}>
+                    <p style={{ fontSize: "14px", lineHeight: "1.7", color: "#B8B4A6", margin: "0 0 20px 0" }}>
+                      {w.description}
+                    </p>
+                    <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+                      {w.steps.map((step, si) => (
+                        <div key={si} style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "6px",
+                          background: "#0A0A14",
+                          border: `1px solid ${w.color}33`,
+                          borderRadius: "6px",
+                          padding: "6px 12px",
+                          fontSize: "11px",
+                          fontFamily: "monospace",
+                          color: "#AAA",
+                        }}>
+                          <span style={{ color: w.color, fontSize: "9px" }}>◆</span>
+                          {step}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Footer legend */}
+      <div style={{
+        maxWidth: "900px",
+        margin: "40px auto 0",
+        padding: "20px 24px",
+        background: "#0E0E16",
+        border: "1px solid #1A1A28",
+        borderRadius: "12px",
+        display: "flex",
+        flexWrap: "wrap",
+        gap: "24px",
+        justifyContent: "center",
+      }}>
+        {[
+          { label: "Pre-Code Clarity", items: ["Grill Me", "PRD"] },
+          { label: "Task Architecture", items: ["PRD → Issues"] },
+          { label: "Code Quality", items: ["TDD", "Architecture"] },
+        ].map((group, i) => (
+          <div key={i} style={{ textAlign: "center" }}>
+            <div style={{ fontSize: "9px", letterSpacing: "0.2em", textTransform: "uppercase", color: "#444", fontFamily: "monospace", marginBottom: "6px" }}>
+              {group.label}
+            </div>
+            <div style={{ display: "flex", gap: "6px" }}>
+              {group.items.map((item, j) => (
+                <span key={j} style={{
+                  fontSize: "11px",
+                  fontFamily: "monospace",
+                  color: "#666",
+                  background: "#13131C",
+                  padding: "4px 10px",
+                  borderRadius: "4px",
+                  border: "1px solid #1E1E2A",
+                }}>{item}</span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
